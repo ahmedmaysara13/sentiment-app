@@ -37,7 +37,9 @@ if file:
     names = {"positive": "إيجابي", "negative": "سلبي", "neutral": "محايد"}
     df["التصنيف"] = [names.get(r["label"], r["label"]) for r in results]
     df["الثقة"] = [f"{r['score']:.0%}" for r in results]
-
+    df.loc[df["التعليق"].astype(str).str.contains("؟", regex=False), "التصنيف"] = "محايد"
+    df["مراجعة"] = ["راجعه" if r["score"] < 0.7 else "" for r in results]
+    
     counts = df["التصنيف"].value_counts()
     for col, name in zip(st.columns(3), names.values()):
         col.metric(name, int(counts.get(name, 0)))

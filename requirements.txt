@@ -1,5 +1,6 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 streamlit
-transformers
+transformers>=4.45,<5
 torch
 pandas
 openpyxl

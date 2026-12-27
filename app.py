@@ -13,8 +13,7 @@ st.title("💬 تحليل تعليقات العملاء")
 @st.cache_resource
 def load_model():
     return pipeline("text-classification",
-                    model="CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment")
-
+                    model="theg4br/eg-bert-sentiment")
 template = io.BytesIO()
 pd.DataFrame(columns=["التعليق"]).to_excel(template, index=False)
 st.download_button("📄 نزّل ملف النموذج", template.getvalue(), "النموذج.xlsx")
